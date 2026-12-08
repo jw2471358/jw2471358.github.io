@@ -6,7 +6,7 @@ description: 정규 표현식(regular expresion)
 image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_399,q_auto,w_700/v1593004373/pixabay/toddler-hand-4867454_1920_rlno7q.jpg
 category: 정규식
 tags:
-  - gdb
+  - 정규식
 author: jw2471358
 ---
 

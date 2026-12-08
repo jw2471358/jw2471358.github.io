@@ -7,6 +7,7 @@ image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_399,q_auto,w_
 category: book
 tags:
   - 『책』자바스크립트 코딩의 기술
+  - JavaScript
 author: jw2471358
 ---
 

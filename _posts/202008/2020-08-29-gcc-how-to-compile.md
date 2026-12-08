@@ -7,6 +7,9 @@ image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_399,q_auto,w_
 category: Linux
 tags:
   - gcc 컴파일하는 방법
+  - gcc
+  - C
+  - 리눅스
 author: jw2471358
 ---
 

@@ -7,6 +7,8 @@ image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_399,q_auto,w_
 category: Linux
 tags:
   - Linux iostat i/o 모니터링
+  - 리눅스
+  - iostat
 author: jw2471358
 ---
 

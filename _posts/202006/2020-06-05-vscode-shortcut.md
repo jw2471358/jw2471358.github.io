@@ -7,6 +7,7 @@ image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_399,q_auto,w_
 category: vscode
 tags:
   - vscode shortcut
+  - VS Code
 author: jw2471358
 ---
 

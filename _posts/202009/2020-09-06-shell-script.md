@@ -7,6 +7,8 @@ image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_399,q_auto,w_
 category: Linux
 tags:
   - Shell script
+  - bash
+  - 리눅스
 author: jw2471358
 ---
 

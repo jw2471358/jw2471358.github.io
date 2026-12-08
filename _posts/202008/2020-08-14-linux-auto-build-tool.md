@@ -8,6 +8,8 @@ category: Linux
 tags:
   - linux 자동 빌드 도구
   - Makefile
+  - make
+  - 리눅스
 author: jw2471358
 ---
 

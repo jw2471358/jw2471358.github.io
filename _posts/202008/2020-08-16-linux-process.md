@@ -9,6 +9,7 @@ tags:
   - linux 프로세스 원리
   - 프로세스
   - process
+  - 리눅스
 author: jw2471358
 ---
 

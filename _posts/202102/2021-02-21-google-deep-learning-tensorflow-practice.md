@@ -8,6 +8,8 @@ category:
 tags:
   - 구글딥러닝
   - 텐서플로우
+  - TensorFlow
+  - Docker
 author: jw2471358
 ---
 

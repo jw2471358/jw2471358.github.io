@@ -8,6 +8,9 @@ category: Linux
 tags:
   - linux 프로그램
   - 컴파일
+  - gcc
+  - C
+  - 리눅스
 author: jw2471358
 ---
 
