@@ -146,7 +146,13 @@ assets:
 pwa:
   enabled: true # The option for PWA feature (installable)
   cache:
-    enabled: true # The option for PWA offline cache
+    # Keep this false. With it true, Chirpy registers sw.min.js, which answers
+    # every request cache-first, so a returning visitor (iPhone/Safari in
+    # particular) keeps getting the old jekyll-theme-chirpy.css forever and a
+    # refresh never picks up a new build. With it false, app.min.js is still
+    # loaded with `register=false`, and its own code unregisters any service
+    # worker a visitor already has.
+    enabled: false # The option for PWA offline cache
     # Paths defined here will be excluded from the PWA cache.
     # Usually its value is the `baseurl` of another website that
     # shares the same domain name as the current website.

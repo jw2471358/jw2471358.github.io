@@ -36,8 +36,26 @@ img[src*='-doodle.png'] {
   }
 }
 
-/* the cut-out art needs no photo backdrop behind it */
-.preview-img:has(> img[src*='-doodle.png']),
+/* the cut-out art needs no photo backdrop behind it.
+ * Chirpy moves the `preview-img` box onto the wrapping <a href="…-doodle.png">
+ * (the `no-bg` class stays on the <img>), so `:has()` is what normally drops
+ * the backdrop, and the href selector does the same on Safari versions without
+ * `:has()` (iOS < 15.4) — kept as separate rules because one unsupported
+ * selector in a list would invalidate the whole rule there. The
+ * `.shimmer::before` overlay paints the loading gradient on top of the image,
+ * so it has to go too. */
+a.preview-img[href*='-doodle.png'] {
+  background: none;
+}
+
+a.preview-img[href*='-doodle.png']::before {
+  content: none;
+}
+
 .preview-img:has(img[src*='-doodle.png']) {
-  background: transparent;
+  background: none;
+}
+
+.preview-img:has(img[src*='-doodle.png'])::before {
+  content: none;
 }

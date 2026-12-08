@@ -4,8 +4,8 @@ title: 한우·한돈 앞다리살 밀프랩 레시피
 subtitle: 총 1.6kg (7~8끼 분량) · 간장불고기 & 제육볶음
 description: "한우 불고기 1+등급 600g과 도드람한돈 앞다리살 1kg, 양배추·양파·대파를 활용한 담백한 일주일 치 밀프랩 레시피"
 image:
-  path: /assets/img/uploads/2026-12-08-meal-prep-beef-pork.jpg
-  alt: 한우 불고기 1+등급 600g과 도드람한돈 앞다리살 1kg
+  path: /assets/img/uploads/meal-prep-beef-pork-doodle.png
+  no_bg: true
 category: 
 tags:
   - 밀프랩
