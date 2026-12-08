@@ -8,7 +8,7 @@ category:
 tags:
   - 구글딥러닝
   - 텐서플로우
-author: jw24713 블로거
+author: jw2471358
 ---
 
 Machine Learning

@@ -8,7 +8,7 @@ category: 리눅스
 tags:
   - 리눅스
   - make
-  - MakeFile
+  - Makefile
 author: jw2471358
 ---
 

@@ -6,7 +6,7 @@ description: JSP EL vs JSTL
 image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_599,q_auto,w_700/v1592202880/pixabay/drink-5087479_1920_qbod7j.jpg
 category: JSP EL vs JSTL
 tags:
-  - jsp
+  - JSP
   - EL
   - JSTL
 author: jw2471358

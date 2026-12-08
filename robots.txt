@@ -1,6 +1,0 @@
-# robotstxt.org/
-
-User-agent: *
-Allow: /
-
-Sitemap: https://jw2471358.github.io/sitemap.xml

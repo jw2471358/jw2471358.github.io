@@ -4,7 +4,7 @@ title: gcc vs g++, g++ 옵션
 subtitle: 
 description: gcc vs g++, g++ 옵션
 image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_399,q_auto,w_700/v1593004373/pixabay/dog-4988985_1920_bijzea.jpg
-category: linux
+category: Linux
 tags:
   - gcc
   - g++

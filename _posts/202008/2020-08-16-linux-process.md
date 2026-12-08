@@ -4,7 +4,7 @@ title: Linux 프로세스 원리
 subtitle: 
 description: Linux 프로세스 원리
 image: https://res.cloudinary.com/douayt92p/image/upload/c_scale,h_399,q_auto,w_700/v1593004373/pixabay/cultural-tourism-5264542_1920_ekdv1r.jpg
-category: linux
+category: Linux
 tags:
   - linux 프로세스 원리
   - 프로세스

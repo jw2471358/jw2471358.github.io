@@ -1,8 +1,33 @@
-.idea
-.DS_Store
-.sass-cache
-Gemfile.lock
-package-json.lock
+# Bundler cache
+.bundle
+vendor
+# Gemfile.lock is committed on purpose (reproducible builds)
+!Gemfile.lock
+
+# Jekyll cache
+.jekyll-cache
+.jekyll-metadata
 _site
+
+# RubyGems
+*.gem
+
+# NPM dependencies
 node_modules
-_drafts
+package-lock.json
+
+# IDE configurations
+.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+
+# Misc
+_sass/vendors
+assets/js/dist
+
+# Hidden system files
+*~
+.DS_Store
+Thumbs.db

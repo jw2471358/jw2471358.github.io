@@ -7,7 +7,7 @@ description: 백패킹 블로거
 category: mountain
 tags:
   - 백패킹 블로거
-author: jw24713 블로거
+author: jw2471358
 ---
 
 #### 대한민국 구석구석
