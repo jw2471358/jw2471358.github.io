@@ -1,0 +1,43 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/*
+ * Line-art post images (…-doodle.png) are cut out on a transparent
+ * background, so a single dark-ink file can serve both themes: keep it as is
+ * in light mode, and invert it in dark mode. Chirpy's dark mode is the
+ * `data-bs-theme="dark"` attribute set by assets/js/dist/theme.min.js; before
+ * that script runs (or with JS off) the matching `prefers-color-scheme` query
+ * below covers the same state.
+ */
+img[src*='-doodle.png'] {
+  transition: filter 0.2s ease-in-out;
+}
+
+:root[data-bs-theme='dark'] img[src*='-doodle.png'] {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) img[src*='-doodle.png'] {
+    filter: invert(0.92) hue-rotate(180deg);
+  }
+}
+
+/* the cut-out art needs no photo backdrop behind it */
+.preview-img:has(> img[src*='-doodle.png']),
+.preview-img:has(img[src*='-doodle.png']) {
+  background: transparent;
+}

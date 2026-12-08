@@ -3,6 +3,10 @@ layout: post
 title: "현대·기아차 한국 vs 미국 vs 유럽 가격 비교: 왜 국내가 더 비싸다고 느낄까?"
 subtitle: 2026년 12월 기준 주요 차종 가격 비교와 체감 격차의 4가지 이유
 description: "현대 투싼, 기아 스포티지, 아이오닉 5의 한국·미국·독일 가격을 환율과 세금 기준으로 비교하고, 국내 소비자가 여전히 비싸다고 느끼는 이유를 정리했다."
+image:
+  path: /assets/img/uploads/hyundai-kia-price-doodle.png
+  alt: 지구 위를 달리는 자동차를 그린 한 줄 드로잉
+  no_bg: true
 category: 
 tags:
   - 현대자동차
