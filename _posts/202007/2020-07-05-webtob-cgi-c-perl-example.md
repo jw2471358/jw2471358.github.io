@@ -19,7 +19,7 @@ author: jw2471358
 
 - sample_cgi.m
 
-```
+```text
 #Configuration file  ( sample_cgi.m )
 
 *DOMAIN
@@ -171,7 +171,7 @@ int main(void) {
 
 5) board.c를 컴파일하면 board.cgi가 생성된다(cc 또는 gcc가 설치되어 있어야 한다).
 
-```
+```bash
 $ gcc board.c qDecoder.c –o board.cgi 
 $ chmod 755 board.cgi
 ```
@@ -190,7 +190,7 @@ http://localhost:8080/board.html
 
 - sample_Perl.m
 
-```
+```text
 #Configuration file ( sample_perl.m )
 
 *DOMAIN
@@ -646,20 +646,20 @@ B.3.3. 작업 및 결과 확인
 
 4) guestbook.cgi를 CGI가 구동되는 디렉터리로 옮기고 permission을 755로 설정한다.
 
-```
+```bash
 $chmod 755 guestbook.cgi
 ```
 
 5) guestbook.cgi의 데이터를 저장하기 위한 book_data 파일을 생성하고 permission을 666으로 설정한다.
 
-```
+```bash
 $touch book_data
 $chmod 666 book_data
 ```
 
 6) 마찬가지로 lock 디렉터리를 생성하고 permission을 777로 설정한다.
 
-```
+```bash
 $mkdir lock
 $chmod 777 lock
 ```

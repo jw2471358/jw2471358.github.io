@@ -22,7 +22,7 @@ iostat는 디스크 입출력 대한 통계를 보고하고 처리량, 사용률
 
 ### iostat 설치
 
-```
+```bash
 1 [root@web /]# yum -y install sysstat
 ```
 
@@ -53,7 +53,7 @@ iostat는 출력될 결과는 대부분 시간(출력될 시간)가 횟수(총 �
 
 명령어 : iostat -c [출력시간] [횟수]
 
-```
+```bash
  1 [root@web /]# iostat -c 1 3
  2 Linux 2.6.32-642.13.1.el6.x86_64 (web.server)   2017년 03월 16일   _x86_64_  (1 CPU)
  3 
@@ -78,7 +78,7 @@ iostat는 출력될 결과는 대부분 시간(출력될 시간)가 횟수(총 �
 
 명령어 : iostat -d [출력시간] [횟수]
 
-```
+```bash
  1 [root@web /]# iostat -d 1 3
  2 Linux 2.6.32-642.13.1.el6.x86_64 (web.server)   2017년 03월 17일   _x86_64_  (1 CPU)
  3 
@@ -104,7 +104,7 @@ iostat는 출력될 결과는 대부분 시간(출력될 시간)가 횟수(총 �
 
 명령어 : iostat -p  /dev/장치명
 
-```
+```bash
  1 [root@web /]# iostat -p /dev/sda
  2 Linux 2.6.32-642.13.1.el6.x86_64 (web.server)   2017년 03월 17일   _x86_64_  (1 CPU)
  3  
@@ -140,7 +140,7 @@ iostat는 출력될 결과는 대부분 시간(출력될 시간)가 횟수(총 �
 
 명령어 : iostat -x
 
-```
+```bash
 1 [root@web /]# iostat -x
 2 Linux 2.6.32-642.13.1.el6.x86_64 (web.server)   2017년 03월 17일   _x86_64_  (1 CPU)
 3 

@@ -32,7 +32,7 @@ Path : C:\MinGW\bin
 gcc -v  
 g++ -v  
 
-```cmd
+```console
 C:\Users\user>gcc -v
 Using built-in specs.
 COLLECT_GCC=gcc
@@ -69,7 +69,7 @@ int main()
 C/C++: gcc.exe build active file
 
 TERMINAL
-```
+```text
 The terminal process terminated with exit code: 1
 
 Terminal will be reused by tasks, press any key to close it.

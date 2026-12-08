@@ -12,7 +12,7 @@ author: jw2471358
 
 - escape characters
 
-```
+```text
  │ code  │   name                 │ Hex to integer │ 
  │ \n    │  # Newline             │  Hex 0A = 10   │ 
  │ \t    │  # Horizontal Tab      │  Hex 09 =  9   │ 

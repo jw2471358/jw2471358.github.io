@@ -54,46 +54,48 @@ grep은 입력으로 전달된 파일의 내용에서 특정 문자열을 찾고
 ### 2. grep 명령어 옵션.
 grep 명령에서 사용할 수 있는 옵션은 아래와 같습니다. (grep 명령에 대한 더 자세한 옵션은 "grep --help" 명령을 통해 확인할 수 있습니다.)
 
-    grep [OPTION...] PATTERN [FILE...]
-        -E        : PATTERN을 확장 정규 표현식(Extended RegEx)으로 해석.
-        -F        : PATTERN을 정규 표현식(RegEx)이 아닌 일반 문자열로 해석.
-        -G        : PATTERN을 기본 정규 표현식(Basic RegEx)으로 해석.
-        -P        : PATTERN을 Perl 정규 표현식(Perl RegEx)으로 해석.
-        -e        : 매칭을 위한 PATTERN 전달.
-        -f        : 파일에 기록된 내용을 PATTERN으로 사용.
-        -i        : 대/소문자 무시.
-        -v        : 매칭되는 PATTERN이 존재하지 않는 라인 선택.
-        -w        : 단어(word) 단위로 매칭.
-        -x        : 라인(line) 단위로 매칭.
-        -z        : 라인을 newline(\n)이 아닌 NULL(\0)로 구분.
-        -m        : 최대 검색 결과 갯수 제한.
-        -b        : 패턴이 매치된 각 라인(-o 사용 시 문자열)의 바이트 옵셋 출력.
-        -n        : 검색 결과 출력 라인 앞에 라인 번호 출력.
-        -H        : 검색 결과 출력 라인 앞에 파일 이름 표시.
-        -h        : 검색 결과 출력 시, 파일 이름 무시.
-        -o        : 매치되는 문자열만 표시.
-        -q        : 검색 결과 출력하지 않음.
-        -a        : 바이너리 파일을 텍스트 파일처럼 처리.
-        -I        : 바이너리 파일은 검사하지 않음.
-        -d        : 디렉토리 처리 방식 지정. (read, recurse, skip)
-        -D        : 장치 파일 처리 방식 지정. (read, skip)
-        -r        : 하위 디렉토리 탐색.
-        -R        : 심볼릭 링크를 따라가며 모든 하위 디렉토리 탐색.
-        -L        : PATTERN이 존재하지 않는 파일 이름만 표시.
-        -l        : 패턴이 존재하는 파일 이름만 표시.
-        -c        : 파일 당 패턴이 일치하는 라인의 갯수 출력.
+```text
+grep [OPTION...] PATTERN [FILE...]
+    -E        : PATTERN을 확장 정규 표현식(Extended RegEx)으로 해석.
+    -F        : PATTERN을 정규 표현식(RegEx)이 아닌 일반 문자열로 해석.
+    -G        : PATTERN을 기본 정규 표현식(Basic RegEx)으로 해석.
+    -P        : PATTERN을 Perl 정규 표현식(Perl RegEx)으로 해석.
+    -e        : 매칭을 위한 PATTERN 전달.
+    -f        : 파일에 기록된 내용을 PATTERN으로 사용.
+    -i        : 대/소문자 무시.
+    -v        : 매칭되는 PATTERN이 존재하지 않는 라인 선택.
+    -w        : 단어(word) 단위로 매칭.
+    -x        : 라인(line) 단위로 매칭.
+    -z        : 라인을 newline(\n)이 아닌 NULL(\0)로 구분.
+    -m        : 최대 검색 결과 갯수 제한.
+    -b        : 패턴이 매치된 각 라인(-o 사용 시 문자열)의 바이트 옵셋 출력.
+    -n        : 검색 결과 출력 라인 앞에 라인 번호 출력.
+    -H        : 검색 결과 출력 라인 앞에 파일 이름 표시.
+    -h        : 검색 결과 출력 시, 파일 이름 무시.
+    -o        : 매치되는 문자열만 표시.
+    -q        : 검색 결과 출력하지 않음.
+    -a        : 바이너리 파일을 텍스트 파일처럼 처리.
+    -I        : 바이너리 파일은 검사하지 않음.
+    -d        : 디렉토리 처리 방식 지정. (read, recurse, skip)
+    -D        : 장치 파일 처리 방식 지정. (read, skip)
+    -r        : 하위 디렉토리 탐색.
+    -R        : 심볼릭 링크를 따라가며 모든 하위 디렉토리 탐색.
+    -L        : PATTERN이 존재하지 않는 파일 이름만 표시.
+    -l        : 패턴이 존재하는 파일 이름만 표시.
+    -c        : 파일 당 패턴이 일치하는 라인의 갯수 출력.
+```
 
 ### 3. grep 명령 사용 예제.
 grep을 사용하여 파일로부터 문자열을 검색하는 방법은 아래와 같습니다.
 
 
-```
+```bash
 $ grep [OPTION] [PATTERN] [FILE]
 ```
 
 아래는 "FILE.txt"의 내용에서 "PAT"라는 문자열을 검색하고, 문자열이 존재하는 라인을 출력하는 예제입니다. 기본적으로 대소문자를 구분한다는 점에 주의하세요.
 
-```
+```bash
 $ cat FILE.txt
 grep searches for PATTERNS in each FILE.
 PATTERNS is one or patterns separated by newline characters.
@@ -131,7 +133,7 @@ PATTERNS is one or patterns separated by newline characters.
 grep 명령에 문자열과 파일 이름을 지정하여, 파일에서 문자열을 검색할 수 있습니다. 이 때 문자열 검색 결과는 문자열이 포함된 라인 단위로 출력됩니다.
 
 $ grep "STR" FILE1.txt         > FILE.txt에서 "STR" 문자열 검색.
-```
+```bash
 $ cat FILE1.txt
 grep searches for PATTERNS in each FILE.
 PATTERNS is one or patterns separated by newline characters.
@@ -145,7 +147,7 @@ PATTERNS is one or patterns separated by newline characters.
 파일 이름에 "*" 문자를 사용하여, 현재 디렉토리에 있는 모든 파일에서 문자열을 검색할 수 있습니다. 단, 현재 디렉토리에 포함된 하위 디렉토리에 있는 파일은 탐색하지 않습니다. (하위 디렉토리를 탐색하려면 -r 옵션 사용.)
 
 $ grep "STR" *                > 현재 디렉토리 모든 파일에서 "STR" 문자열 검색.
-```
+```bash
 $ ls
 FILE1.txt  FILE2.txt
 $ grep "PAT" *
@@ -159,7 +161,7 @@ FILE2.txt:PATTERNS is one or patterns separated by newline characters.
 파일 이름 확장자 앞에 "*" 문자를 사용하여, 특정 확장자를 가진 모든 파일에서 문자열을 검색할 수 있습니다.
 
 $ grep "STR" *.ext            > ext 확장자를 가진 파일에서 "STR" 문자열 검색.
-```
+```bash
 $ ls
 A.c  A.h  B.c  B.h 
 $ grep "include" *.h
@@ -171,7 +173,7 @@ B.h:#include <string.h>
 grep 명령에 "-i" 옵션을 사용하여, 대소문자 구분없이 문자열을 검색할 수 있습니다.
 
 grep -i "STR" FILE.txt        > FILE.txt 파일에서 대소문자 구분없이(STR, str) 문자열 검색.
-```
+```bash
 $ cat FILE1.txt
 grep searches for PATTERNS in each FILE.
 PATTERNS is one or patterns separated by newline characters.
@@ -186,7 +188,7 @@ And grep prints each line that matches a pattern.
 어떤 경우에는, 문자열이 매칭되는 라인이 아닌, 매칭되는 패턴이 존재하지 않는 라인을 선택해야 하는 경우가 있습니다. 이 때, "-v" 옵션을 사용합니다.
 
 grep -v "STR" FILE.txt        > FILE.txt 파일에서 "STR"이 포함되지 않은 라인 표시.
-```
+```bash
 $ cat FILE1.txt
 grep searches for PATTERNS in each FILE.
 PATTERNS is one or patterns separated by newline characters.
@@ -199,7 +201,7 @@ And grep prints each line that matches a pattern.
 "-w" 옵션을 사용하면, 단어(Word) 단위로 문자열을 검색할 수 있습니다.
 
 grep -w "STRING" FILE.txt     > FILE.txt 파일에서 "STRING"이라는 문자열(단어 단위) 검색.
-```
+```bash
 $ cat FILE1.txt
 grep searches for PATTERNS in each FILE.
 PATTERNS is one or patterns separated by newline characters.
@@ -214,7 +216,7 @@ PATTERNS is one or patterns separated by newline characters.
 "-n" 옵션을 사용하여, 검색 결과가 포함된 라인 번호를 출력할 수 있습니다.
 
 grep -n "STR" FILE.txt        > "STR"이 포함된 라인 번호 출력.
-```
+```bash
 $ cat FILE1.txt
 grep searches for PATTERNS in each FILE.
 PATTERNS is one or patterns separated by newline characters.
@@ -228,7 +230,7 @@ $ grep -n "PAT" FILE1.txt
 "-r" 옵션을 사용하면, 하위 디렉토리를 포함한 모든 파일에서 문자열을 검색할 수 있습니다.
 
 grep -r "STR" *               > "STR"이 포함된 라인 번호 출력.
-```
+```bash
 $ grep -r "PAT" *
 DIR_1/FILE1.txt:grep searches for PATTERNS in each FILE.
 DIR_1/FILE1.txt:PATTERNS is one or patterns separated by newline characters.
@@ -242,7 +244,7 @@ FILE2.txt:PATTERNS is one or patterns separated by newline characters.
 grep 명령의 결과가 너무 많이 표시될 때, "-m" 옵션을 사용하여 최대 표시 결과를 제한할 수 있습니다.
 
 grep -m 100 "STR" FILE.txt    > FILE.txt 파일에서 문자열 "STR"이 포함된 결과를 100개까지만 표시.
-```
+```bash
 $ cat FILE1.txt
 grep searches for PATTERNS in each FILE.
 PATTERNS is one or patterns separated by newline characters.
@@ -259,7 +261,7 @@ grep searches for PATTERNS in each FILE.
 
 grep -H "STR" *               > "STR"이 포함된 파일 이름 표시.
 grep -Hn "STR" *              > "STR"이 포함된 파일 이름과 라인 번호 표시.
-```
+```bash
 $ grep -H "PAT" *
 FILE1.txt:grep searches for PATTERNS in each FILE.
 FILE1.txt:PATTERNS is one or patterns separated by newline characters.
@@ -273,7 +275,7 @@ FILE1.txt:2:PATTERNS is one or patterns separated by newline characters.
 
 grep "the.*step" *            > "the"로 시작하여 "step"으로 끝나는 패턴 검색.
 grep "A.*Z" *                 > "A"로 시작하여 "Z"로 끝나는 패턴 검색.
-```
+```bash
 $ cat FILE1.txt
 the first step  : edit text file.
 the second step : save the file.
@@ -296,7 +298,7 @@ $ grep -n "A.*Z" FILE2.txt
 정규 표현식 "[]"를 사용하여 0-9 사이 숫자만 변경되는 문자열 패턴을 검색할 수 있습니다.
 
 grep step[0-9] *              > "step0", "step1", ..., "step9" 패턴을 검색.
-```
+```bash
 $ cat FILE3.txt
 step0  : edit text file.
 step1  : save the file.
@@ -311,7 +313,7 @@ $ grep -n step[0-9] FILE3.txt
 "-F" 옵션을 사용하면, 패턴에 지정된 문자열을 메타 문자로 인식하지 않고 일반 문자로 인식하여 패턴을 검색합니다.
 
 grep -f "[0-9]" *             > "[0-9]" 문자열 검색.
-```
+```bash
 $ cat FILE4.txt
 01234567890
 [0-9]
@@ -329,7 +331,7 @@ $ grep -Fn "[0-9]" FILE4.txt
 
 grep "\*" FILE.txt            > FILE.txt 파일에서 * 문자 검색.
 grep "\." FILE.txt            > FILE.txt 파일에서 . 문자 검색.
-```
+```bash
 $ cat FILE5.txt
 * step 1
 1. sample text 1
@@ -350,7 +352,7 @@ $ grep "\." FILE5.txt
 
 grep "^C" FILE.txt            > FILE.txt 에서 C로 시작하는 라인 검색.
 grep "^1" FILE.txt            > FILE.txt 에서 "1"으로 시작하는 라인 검색.
-```
+```bash
 $ cat FILE5.txt
 * step 1
 1. sample text 1
@@ -364,7 +366,7 @@ $ grep "^1" FILE5.txt
 
 grep "\.$" FILE.txt           > FILE.txt "." 으로 끝나는 라인 검색.
 grep -v "\.$" FILE.txt        > FILE.txt "." 으로 끝나지 않는 라인 검색.
-```
+```bash
 $ cat FILE6.txt
 ..............
 .............?

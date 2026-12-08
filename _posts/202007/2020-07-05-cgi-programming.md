@@ -107,7 +107,7 @@ int main()
 ```
 On my Web server, I entered this program into the file simplest.c and then compiled it by saying:
 
-```
+```bash
 gcc simplest.c -o simplest.cgi
 ```
 
@@ -120,7 +120,7 @@ print "</h1></body></html>\n";
 Place the file into your cgi-bin directory. On a UNIX machine, it may help to also type:
 ```
 
-```
+```bash
 chmod 755 simplest.pl
 ```
 
@@ -165,7 +165,7 @@ int main()
 ```
 With a text editor, type this program into a file named count.c. Compile it by typing:
 
-```
+```bash
 gcc count.c -o count.cgi
 ```
 
@@ -196,7 +196,7 @@ setenv QUERY_STRING "foo=42"(tcsh 쉘 사용시)
 QUERY_STRING="foo=42"(bash 쉘 사용시 ) 명령을 제공 할 수 있습니다 .
 
 
-```
+```bash
  gcc -o mult.cgi mult.c 
 ```
 mv mult.cgi ./cgi-bin

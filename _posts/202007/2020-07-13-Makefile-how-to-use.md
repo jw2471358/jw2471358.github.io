@@ -12,7 +12,7 @@ author: jw2471358
 
 리눅스 환경에서 소스코드를 다운받아서 수동으로 프로그램 설치를 해 보신 분들은 다음 세 줄의 명령어에 매우 익숙할 것입니다.
 
-```
+```bash
 ./configure
 make
 sudo make install
@@ -49,7 +49,7 @@ Makefile.png
 ### Make를 쓰지 않고 불편+지저분하게 빌드하기
 다음 세 줄의 명령어를 통해 컴파일(위 도표에서 점선에 해당하는 과정)을 합니다. 헤더파일들은 각자의 소스파일에 포함되어 있으므로 명시해주지 않아도 됩니다.
 
-```
+```bash
 gcc -c -o main.o main.c
 gcc -c -o foo.o foo.c
 gcc -c -o bar.o bar.c
@@ -58,7 +58,7 @@ gcc -c -o bar.o bar.c
 
 그리고, 다음 명령으로 Object파일들을 한데 묶는 링크 과정을 수행합니다. 명령은 gcc지만, gcc 내부적으로 링커(ld)를 실행해서 실행 파일(app.out)을 생성합니다.
 
-```
+```bash
 gcc -o app.out main.o foo.o bar.o
 ```
 이상 평범한 C 프로그램의 빌드 절차였습니다. IDE를 사용할 수 있는 프로젝트라면 빌드 버튼 원클릭으로 실행 파일을 영접할 수 있지만, 그렇지 않은 경우 이 명령들을 모두 일일이 실행해 줘야 합니다. 그것도, 한 번만 하면 끝나는 것이 아니라 소스코드를 수정할 때마다 매번 반복해야 하므로 불편함이 꽃피게 됩니다.
@@ -101,7 +101,7 @@ Makefile는 Bash 쉘 스크립트와 문법이 비슷하기 때문에 쉘 스크
 
 
 Makefile
-```
+```makefile
 app.out: main.o foo.o bar.o
     gcc -o app.out main.o foo.o bar.o
  
@@ -116,21 +116,21 @@ bar.o: bar.h bar.c
 ```
 소스코드가 위치하는 디렉토리에 위와 같이 Makefile을 작성하고,
 
-```
+```bash
 make
 ```
 명령을 치면 한큐에 실행 파일(app.out)을 만들어 낼 수 있습니다. 이 때, 중간과정 부산물인 Object 파일들(main.o, foo.o, bar.o)도 함께 생성됩니다.
 
 make 명령 뒤에 Target을 명시하면 해당 Target만 선별적으로 빌드합니다. 예를 들어, 다음 명령을 치면 'gcc -c -o foo.o foo.c'만 실행되어 foo.o만 생성됩니다.
 
-```
+```bash
 make foo.o
 ```
 
 #### 빌드 규칙(Rule) 블록
 Makefile에서 반복되는 구조인 Rule block의 구조는 다음과 같습니다.
 
-```
+```makefile
 <Target>: <Dependencies>
     <Recipe>
 ```
@@ -146,7 +146,7 @@ Make에서는 자주 사용되는 빌드 규칙들은 내장을 해서 굳이 �
 
 
 Makefile
-```
+```makefile
 app.out: main.o foo.o bar.o
     gcc -o app.out main.o foo.o bar.o
 ```
@@ -155,7 +155,7 @@ app.out: main.o foo.o bar.o
 따라서, 아쉽지만 다음과 같이 각 Target에 대한 Dependencies까지는 명시해 줘야 합니다. 이렇게 하면 헤더 파일만 변경된 경우에도 의존성이 올바르게 탐지됩니다. 물론, 해당 소스파일에 헤더 파일을 추가(#include)할 때마다 이 부분을 업데이트 해 줘야 합니다.(혹은 그냥 방치하다가 원인 불명의 문제로 빌드가 안 되면 Clean build를 하는 방법을 쓸 수도 있습니다.)
 
 Makefile
-```
+```makefile
 app.out: main.o foo.o bar.o
     gcc -o app.out main.o foo.o bar.o
  
@@ -173,7 +173,7 @@ main.o: foo.h bar.h main.c
 다음은 위의 예제를 빌드하기 위한 같은 목적의 Makefile입니다. (다만, 예시를 위해 컴파일 플래그 몇 개를 추가해 주었습니다.)
 
 Makefile
-```
+```makefile
 CC=gcc
 CFLAGS=-g -Wall
 OBJS=main.o foo.o bar.o
@@ -198,7 +198,7 @@ bar.o: bar.h bar.c
 - LDLIBS: 링크 라이브러리
 참고로, Make에서 내부적으로 정의되어 있는 변수들은 다음 명령으로 확인할 수 있습니다. 주석이 같이 달려서 출력되기 때문에 필요한 기능을 바로 찾기 편리합니다.
 
-```
+```bash
 make -p
 ```
 
@@ -227,14 +227,14 @@ Clean 매크로는 빌드 결과물(e.g. app.out)과 중간 부산물들(*.o )�
  
 Makefile에 다음 빌드 규칙을 추가하면 Clean 매크로를 사용할 수 있습니다. (최소 Clean 매크로까지는 넣어 줘야 Makefile의 완성~!^^)
 
-```
+```makefile
 clean:
     rm -f *.o
     rm -f $(TARGET)
 ```
 사용법은 뭐.. (다들 잘 아시겠지만) 다음과 같습니다.
 
-```
+```bash
 make clean
 ```
 앞서서도 언급했듯이, 클린 빌드는 잘못된 의존성 검사로 인해 변경사항이 반영되지 않아서 빌드 오류가 발생하는 것으로 추정될 때(;;) 수행합니다.(흔히 '빌드가 꼬였다'라고 말합니다.) 빌드 도중에 도통 원인을 알 수 없는 문제로 인해 중단되는 경우 'make clean; make'를 실행하면 만파식적이 불었는지 Error와 Warning이 죄다 사라지고 빌드가 성공하는 신비한 경험을 할 수도 있습니다.
@@ -251,7 +251,7 @@ make clean
 새로운 프로젝트를 시작할 때 처음 작성하는 Makefile은 이것을 복붙해서 수정해서 사용하면 편리합니다. 소스파일이 추가될 때마다 끝부분에 각 Object 파일들의 의존성을 기술하는 Rule들만 추가해 나가면 됩니다.
 
 Makefile
-```
+```makefile
 CC=<컴파일러>
 CFLAGS=<컴파일 옵션>
 LDFLAGS=<링크 옵션>

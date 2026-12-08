@@ -18,28 +18,28 @@ author: jw2471358
 $ gcc [-옵션] 파일
 C 프로그램을 컴파일한다. 옵션을 사용하지 않으면 실행파일 a.out 를 생성한다.
 
-```
+```bash
 $ gcc long.c
 ```
 
 컴파일하여 목적 파일을 생성한다.
-```
+```bash
 $ gcc -c long.c 
 ```
 
 목적 파일로부터 실행파일을 만들기 위해서는 -o 옵션을 사용한다.
-```
+```bash
 $ gcc -o long long.o
 $ long
 ```
 
 혹은 목적 파일을 만들고 실행 파일을 만드는 이 두 과정을 단번에 할 수 있다.
-```
+```bash
 $ gcc -o long long.c 
 ```
 
 또한 -S 옵션을 사용하여 어셈블리 프로그램 long.s 파일을 생성한다.
-```
+```bash
 $ gcc -S long.c 
 ```
 
@@ -47,7 +47,7 @@ $ gcc -S long.c
 -lxxx 는 (보통 /usr/lib 디렉토리에 있는) 라이브러리 libxxx.a를 링크하라는 의미이다.
 예를 들어, test.c 프로그램이 수학 라이브러리(libm.a)를 사용한다면 
 다음과 같이 -lm 옵션을 이용하여 -libm.a을 링크할 수 있다.
-```
+```bash
 $ gcc -o test -lm test.c 
 ```
 
@@ -106,7 +106,7 @@ void copy(char from[], char to[])
 } 
 ```
 
-```
+```bash
 $ gcc -o main main.c copy.c 
 $ main 
 ```

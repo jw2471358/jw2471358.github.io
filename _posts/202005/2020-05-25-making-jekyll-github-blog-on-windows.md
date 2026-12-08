@@ -64,7 +64,7 @@ bundle exec jekyll build
 bundle exec jekyll serve  
 gulp 또는 build 에 오류 발생하더라고 serve하면 문제없이 된다.
 
-```cmd
+```console
 C:\blog\jekflix-template>gulp
 [02:11:25] Using gulpfile C:\blog\jekflix-template\gulpfile.js
 [02:11:25] Starting 'default'...
@@ -91,7 +91,7 @@ C:\blog\jekflix-template>gulp
     at processTicksAndRejections (internal/process/task_queues.js:84:21)
 [02:11:27] 'default' errored after 2.68 s
 ```
-```cmd
+```console
 C:\blog\jekflix-template>bundle exec jekyll serve
 Configuration file: C:/blog/jekflix-template/_config.yml
             Source: C:/blog/jekflix-template

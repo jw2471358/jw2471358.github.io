@@ -26,7 +26,7 @@ makefile, Makefile, .make, .mk
 
 메이크 파일의 일반적인 구성 형식
 
-```
+```makefile
 목적(target): 의존리스트(dependencies)  
     명령리스트(commands)
 ```
@@ -43,7 +43,7 @@ gcc -c main.c 명령이며 copy.o을 만들기 위해서는 copy.c가 필요하�
 만드는 방법은 gcc -c copy.c 명령이라는 점을 나타내고 있다.
 
 Makefile
-```
+```makefile
 main: main.o copy.o 
     gcc -o main main.o copy.o 
 main.o: main.c copy.h 
@@ -52,7 +52,7 @@ copy.o:copy.c
     gcc -c copy.c 
 ```
 
-```
+```text
             main 
      main.o        copy.o  
 main.c   copy.h    copy.c  
@@ -64,7 +64,7 @@ main.c   copy.h    copy.c
 make 시스템을 실행시키면 Makefile을 이용하여 실행파일 main을 생성하게 되는데 
 Makefile에 기술된 의존 관계에 따라 먼저 main.o와 copy.o를 생성한 후에 실행파일 main를 최종적으로 생성한다.
 
-```
+```bash
 $ make 혹은 $ make main 
 gcc -c main.c 
 gcc -c copy.c 
@@ -74,7 +74,7 @@ gcc -o main main.o copy.o
 만일 copy.c 파일이 변경된 후에 다시 make 시스템을 실행시키면 make 시스템은 파일 사이의 
 의존 관계를 파악하여 이번에는 copy.o만을 새로 생성하고 이를 이용하여 실행 파일 main 을 다시 생성한다. 
 
-```
+```bash
 $ make 
 gcc -c copy.c 
 gcc -o main main.o copy.o 

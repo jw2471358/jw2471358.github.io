@@ -29,13 +29,13 @@ Docker Desktop 3.1.0 를 설치하면 wsl2도 함께 설치한다.
 윈도우 재시작
 
 
-```
+```bash
 $ docker run -it -p 8888:8888 -p 6006:6006 cargo.caicloud.io/tensorflow/tensorflow:1.0.0
 ```
 
 위 명령에서 -p 8888:8888은 컨테이너 실행 중인 Jupyter 서비스를 로컬 시스템에 맵핑하므로 브라우저에서 localhost:8888을 열면 Jupyter 인터페이스를 볼 수 있다.
 
-```
+```bash
 $ nvidia-docker run -it -p 8888:8888 -p 6006:6006 cargo.caicloud.io/tensorflow/tensorflow:1.0.0-gpu
 ```
 
@@ -49,7 +49,7 @@ pip는 Python 소프트웨어 패키지를 설치 및 관리하는 도구로 Ten
 
 1) pip 설치
 
-```
+```bash
 # Ubuntu/Linux 64-bit 환경.
 $ sudo apt-get install python-pip python-dev
 
@@ -61,7 +61,7 @@ $ sudo easy_install --upgrade six
 2) 알맞은 바이너리 URL 선택
 - CPU버전의 TensorFlow:
 
-```
+```bash
 # Unbuntu/Linux 64-bit, Python 2.7 환경.
 $ export TF_BINARY_URL=https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-1.0.0-cp27-none-linux_x86_84.whl
 
@@ -74,7 +74,7 @@ $ export TF_BINARY_URL=https://storage.googleapis.com/tensorflow/linux/cpu/tenso
 
 - GPU 버전의 TensorFlow:
 
-```
+```bash
 # Python 2.7 환경.
 $ export TF_BINARY_URL=https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow-1.0.0-cp27-none-linux_x86_84.whl
 
@@ -87,7 +87,7 @@ $ export TF_BINARY_URL=https://storage.googleapis.com/tensorflow/linux/gpu/tenso
 
 3) pip를 이용한 TensorFlow 설치
 
-```
+```bash
 # Python 2 환경
 $ sudo pip install --upgrade $TF_BINARY_URL
 
@@ -103,7 +103,7 @@ TensorFlow 소스 코드를 pip 설치 패키지로 컴파일하는 것이다. T
 
 컴파일 툴인 Bazel을 설치해야 한다. Bazel을 설치하기 위해선 우선 JDK8을 설치해야 한다. JDK8을 설치하는 방법은 아래와 같다.
 
-```
+```bash
 $ sudo apt-get install software-properties-common
 $ sudo add-apt-repository ppa:webupd8team/java
 $ sudo apt-get update
@@ -112,14 +112,14 @@ $ sudo apt-get install oracle-java8-installer
 
 Bazel에 필요한 소프트웨어를 설치한다.
 
-```
+```bash
 $ sudo apt-get install pkg-config zip g++ zlib1g-dev unzip
 ```
 
 그런 다음 Bazel의 GitHub 배포 페이지(https://github.com/bazelbuild/bazel/release/tag/0.3.1)에서 설치 패키지를 다운로드한다.
 Bazel 설치 과정은 아래 코드와 같다.
 
-```
+```bash
 $chmod +x bazel-0.3.1-jdk7-installer-linux-x86_64.sh
 $ ./bazel-0.3.1-jdk7-installer-linux-x86_64.sh -user
 $ export PATH="$PATH:$HOME/bin"
@@ -127,7 +127,7 @@ $ export PATH="$PATH:$HOME/bin"
 
 Bazel의 설치가 완료되면 아래 코드로 TensorFlow의 의존 패키지를 설치해야 한다.
 
-```
+```bash
 # Python 2.7 환경
 $ sudo apt-get install python-numpy swig python-dev python-wheel
 
@@ -148,13 +148,13 @@ Bazel, SWIG, Homebrew
 
 TensorFlow 소스코드를 받는다.
 
-```
+```bash
 $ git clone https://github.com/tensorflow/tensorflow
 ```
 
 만일 이전 버전의 TensorFlow를 받고 싶다면, 위의 명령에 -b <branchename> 변수를 추가하면 된다. r0.7, r0.8, r0.9 등이 있다. r0.8 이하 버전을 설치하고 싶다면 --recurse-submodules 변수를 더 추가해 TensorFlow 의존 패키지를 가져와야 한다. 소스 코드의 설치가 완료되면 configure 스크립트를 실행해 환경변수를 설정해야 한다.
 
-```
+```bash
 $ cd tensorflow
 $ ./configure
 # Python 경로
@@ -180,7 +180,7 @@ Please specify whitch gcc nvcc should use as the host compiler. [Default is /usr
 
 환경 설정이 끝나면 Bazel을 통해 pip의 설치 패키지를 컴파일하고 pip를 통해 설치한다.
 
-```
+```bash
 $ bazel build -c opt --config=cuda //tensorflow/tools/pip_package/:build_ pip_package
 $ bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_ pkg
 $ sudo pip install /tmp/tensorflow_pkg/tensorflow-1.0.0-py2-none-any.whl
@@ -193,7 +193,7 @@ $ sudo pip install /tmp/tensorflow_pkg/tensorflow-1.0.0-py2-none-any.whl
 
 이 절에서 파이썬의 자체 대화형 인터프리터를 사용하여 다음과 같은 예제를 시연한다.
 
-```
+```console
 # python
 Python 2.7.6 (default, Jun 22 2015, 17:58:13)
 [GCC 4.8.2] on linux 2
@@ -202,20 +202,20 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 
 파이썬 인터프리터를 실행해 먼저 import를 통해 TensorFlow를 로드한다.
-```
+```python
 >>> import tensorflow as tf
 >>>
 ```
 
 두 벡터 a와 b를 정의한다.
-```
+```python
 >>> a= tf.constant([1.0,2.0], name="a")
 >>> b= tf.constant([2.0,3.0], name="b")
 >>> result = a + b
 ```
 
 더한 결과를 출력하려면 단순히 result를 출력하면 안 되고, 우선 session을 생성하고 이를 통해 계산 결과를 출력할 수 있다. 
-```
+```python
 >>> sess = tf.Session()
 >>> sess.run(result)
 array(3., 5.], dtype=float32)
