@@ -21,7 +21,7 @@ trap cleanup EXIT
 git fetch origin master --quiet
 git worktree add --detach "$tmp" origin/master --quiet 2>/dev/null || git worktree add --detach "$tmp" master --quiet
 
-find "$tmp" -mindepth 1 -maxdepth 1 -not -name .git -exec rm -rf {} +
+find "$tmp" -mindepth 1 -maxdepth 1 -not -name .git -not -name README.md -exec rm -rf {} +
 cp -a _site/. "$tmp"/
 
 git -C "$tmp" add -A
