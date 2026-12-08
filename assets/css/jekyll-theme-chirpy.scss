@@ -59,3 +59,13 @@ a.preview-img[href*='-doodle.png']::before {
 .preview-img:has(img[src*='-doodle.png'])::before {
   content: none;
 }
+
+/*
+ * Archives: the date now reads "Dec 08" (English month, then the day), so the
+ * month column has to fit "Dec"/"Jan" instead of the two-digit number the
+ * theme sized it for (1.4rem).
+ */
+#archives .date.month {
+  width: auto;
+  margin-right: 0.2rem;
+}

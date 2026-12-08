@@ -1,0 +1,36 @@
+---
+layout: page
+# The Archives of posts.
+---
+{% include lang.html %}
+
+{% comment %}
+  Date is shown as an English month abbreviation followed by the day
+  ("Dec 08"). The month comes from Liquid's `%b` (Ruby strftime, always
+  English) and is rendered statically, so the dayjs pass in misc.min.js —
+  which runs with the `ko` locale and would turn "MMM" into "12월" — has
+  nothing to reformat here. That is why these spans carry no data-ts/data-df.
+{% endcomment %}
+
+<div id="archives" class="pl-xl-3">
+  {% for post in site.posts %}
+    {% assign cur_year = post.date | date: '%Y' %}
+
+    {% if cur_year != last_year %}
+      {% unless forloop.first %}</ul>{% endunless %}
+
+      <time class="year lead d-block">{{ cur_year }}</time>
+      {{ '<ul class="list-unstyled">' }}
+
+      {% assign last_year = cur_year %}
+    {% endif %}
+
+    <li>
+      <span class="date month small text-muted">{{ post.date | date: '%b' }}</span>
+      <span class="date day">{{ post.date | date: '%d' }}</span>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </li>
+
+    {% if forloop.last %}</ul>{% endif %}
+  {% endfor %}
+</div>
