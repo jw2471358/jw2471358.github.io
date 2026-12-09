@@ -18,8 +18,6 @@ author: jw2471358
 
 ![](/assets/img/uploads/2024-07-05-pcx125-oil-tools-ratchet-funnel.jpg)
 
-![](/assets/img/uploads/2024-07-05-pcx125-oil-socket-bit-set.jpg)
-
 **교체 과정**
 
 1. 하단 드레인 볼트를 풀어 기존 오일을 빼낸다. 받아낸 폐오일을 보니 색이 꽤 검게 변해 있어 제때 갈아주길 잘했다는 생각이 들었다.
