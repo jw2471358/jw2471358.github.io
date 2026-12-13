@@ -19,6 +19,8 @@ Sentry는 "앱이 깨졌을 때"를 보는 도구이고, expo-observe는 "앱이
   .table-wrapper > table tbody tr td {
     white-space: normal;
     vertical-align: top;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 </style>
 
