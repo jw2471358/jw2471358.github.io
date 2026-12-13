@@ -14,6 +14,12 @@ Sentry는 "앱이 깨졌을 때"를 보는 도구이고, expo-observe는 "앱이
 
 ### 1. 기능 · 무료 플랜 비교
 
+<style>
+  .table-wrapper table { white-space: normal; }
+  .table-wrapper table th,
+  .table-wrapper table td { vertical-align: top; }
+</style>
+
 | 항목 | Sentry (Developer Free) | expo-observe (Free) |
 | --- | --- | --- |
 | 주력 기능 | **에러·네이티브 크래시 추적** | **실사용 앱 성능 측정** (로딩·TTI·OTA 마커) |
