@@ -81,4 +81,4 @@ author: jw2471358
 
 ### 참고 자료
 
-- [How to Look and Sound Confident | Cara Hale Alter | TED (YouTube)](https://www.youtube.com/watch?v=on1L_jblaw8)
+- [How to Look and Sound Confident \| Cara Hale Alter \| TED (YouTube)](https://www.youtube.com/watch?v=on1L_jblaw8)
