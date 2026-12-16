@@ -43,7 +43,9 @@ author: jw2471358
     overflow-wrap: anywhere;
   }
   .table-wrapper > table thead th:first-child,
-  .table-wrapper > table tbody tr td:first-child {
+  .table-wrapper > table tbody tr td:first-child,
+  .table-wrapper > table thead th:nth-child(2),
+  .table-wrapper > table tbody tr td:nth-child(2) {
     white-space: nowrap;
   }
 </style>
