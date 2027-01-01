@@ -26,7 +26,11 @@ author: jw2471358
     white-space: normal;
     vertical-align: top;
     word-break: keep-all;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+  }
+  .table-wrapper > table thead th:first-child,
+  .table-wrapper > table tbody tr td:first-child {
+    min-width: 5.5em;
   }
 </style>
 
